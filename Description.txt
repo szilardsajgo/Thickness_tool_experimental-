@@ -1,0 +1,28 @@
+Parameter Descriptions ⚙️
+"spatial_scale": 1
+What it is: This is the most critical setting. It's the conversion factor that tells the script how many pixels in your image are equal to one micrometer (µm) in the real world.
+
+How to set it: You must determine this value from your microscope setup. A value of 1 means you are measuring everything in raw pixels. To get an accurate measurement in micrometers, you need to calculate this value (e.g., by measuring a scale bar).
+
+Example: If a 50 µm scale bar on your image is 155 pixels long, your spatial scale would be 155 / 50 = 3.1. You would set "spatial_scale": 3.1.
+
+"spacing_microns": 50
+What it is: This controls the distance between each measurement line (the green lines).
+
+How to set it: Set this to the desired physical distance in micrometers. A value of 50 means the script will place one measurement line approximately every 50 µm along the length of the skeleton.
+
+Effect: A smaller value (e.g., 20) will result in more measurement lines that are closer together. A larger value (e.g., 100) will result in fewer measurement lines that are farther apart.
+
+"skeleton_cut_off_margin": 50
+What it is: This parameter prevents measurements from being taken too close to the very ends of the layer, where the skeleton can be less reliable.
+
+How to set it: It's defined as the number of pixels to trim from each end of the skeleton's path. A value of 50 means the script will remove the first 50 pixels and the last 50 pixels from the skeleton's path before it starts placing measurements.
+
+Effect: If you find that the measurements at the ends look incorrect or skewed, you can increase this value to trim more. If your layers are very short and no measurements are being taken, you might need to decrease it.
+
+"grid_size": 25
+What it is: This controls how "local" the 90° angle calculation is. To determine the direction of the skeleton at a specific point, the script analyzes all skeleton pixels inside a square grid centered on that point.
+
+How to set it: The value 25 means the script uses a 25x25 pixel grid.
+
+Effect: A smaller grid size (like 25) is better for sharp curves, as it ensures the angle is highly specific to that point. A larger grid size (like 100) can be more stable on noisy skeletons but may be less accurate on tight bends. For your images, 25 is an excellent choice.
